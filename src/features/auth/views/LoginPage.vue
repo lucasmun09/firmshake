@@ -392,42 +392,57 @@ async function handleGoogleLogin() {
 }
 
 .title {
-  margin-top: 0;
+  margin: 0 0 var(--fs-space-2);
+  font-size: var(--fs-text-2xl);
+  font-weight: var(--fs-weight-bold);
+  line-height: var(--fs-leading-tight);
+  color: var(--fs-color-dark);
 }
 
 .subtitle {
-  color: var(--ion-color-medium);
-  margin-bottom: 1.5rem;
+  color: var(--fs-color-medium-shade);
+  margin: 0 0 var(--fs-space-6);
+  font-size: var(--fs-text-md);
+  line-height: var(--fs-leading-normal);
 }
 
 .error {
-  padding: 0.5rem 1rem;
+  padding: var(--fs-space-2) var(--fs-space-4);
+  font-size: var(--fs-text-sm);
 }
 
 .submit-btn {
-  margin-top: 1rem;
+  margin-top: var(--fs-space-5);
+  --border-radius: var(--fs-control-radius);
+  min-height: var(--fs-control-height);
+  font-weight: var(--fs-weight-semibold);
 }
 
 .divider {
   text-align: center;
-  color: var(--ion-color-medium);
-  margin: 1rem 0;
+  color: var(--fs-color-medium-shade);
+  margin: var(--fs-space-4) 0;
+  font-size: var(--fs-text-sm);
 }
 
 .section-divider {
   border: none;
-  border-top: 1px solid var(--ion-color-step-150, rgba(255, 255, 255, 0.12));
-  margin: 1.25rem 0;
+  border-top: 1px solid var(--ion-color-step-150, rgba(20, 24, 32, 0.12));
+  margin: var(--fs-space-5) 0;
 }
 
 .browse-guest-btn {
   margin-top: 0;
+  --border-radius: var(--fs-control-radius);
+  min-height: var(--fs-control-height);
 }
 
 .setup-note {
   display: block;
-  margin-top: 2rem;
-  line-height: 1.4;
+  margin-top: var(--fs-space-8);
+  line-height: var(--fs-leading-normal);
+  font-size: var(--fs-text-sm);
+  color: var(--fs-color-medium-shade);
 }
 
 .auth-complete-state {

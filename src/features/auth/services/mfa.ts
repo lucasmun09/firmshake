@@ -9,6 +9,7 @@ import {
   type MultiFactorResolver,
   type User,
 } from 'firebase/auth';
+import { toRaw } from 'vue';
 
 import { auth } from '@/common/services/firebase';
 import { withFirestoreRetry } from '@/common/services/firestoreAuth';
@@ -22,6 +23,11 @@ import {
   MFA_INTERNAL_ERROR_CODES,
 } from '@/features/auth/utils/authErrors';
 import { isRecaptchaDisabled, resetLoginRecaptchaForPhoneMfa } from '@/utils/recaptcha';
+
+/** Firebase MFA helpers reject Vue reactive Proxies — always unwrap first. */
+function asFirebaseUser(user: User): User {
+  return toRaw(user);
+}
 
 type IdTokenClaims = {
   email_verified?: boolean;
@@ -120,13 +126,18 @@ export function isPasswordAuthUser(user: User): boolean {
 }
 
 export function isMfaEnrolled(user: User): boolean {
-  if (multiFactor(user).enrolledFactors.length > 0) {
-    return true;
-  }
+  try {
+    const rawUser = asFirebaseUser(user);
+    if (multiFactor(rawUser).enrolledFactors.length > 0) {
+      return true;
+    }
 
-  const liveUser = auth?.currentUser;
-  if (liveUser && liveUser.uid === user.uid && liveUser !== user) {
-    return multiFactor(liveUser).enrolledFactors.length > 0;
+    const liveUser = auth?.currentUser;
+    if (liveUser && liveUser.uid === rawUser.uid && liveUser !== rawUser) {
+      return multiFactor(liveUser).enrolledFactors.length > 0;
+    }
+  } catch (error) {
+    debugLog.warn('mfa', 'isMfaEnrolled.failed', { error: serializeError(error) });
   }
 
   return false;

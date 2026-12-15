@@ -329,6 +329,7 @@ onUnmounted(() => {
   gap: 0.3rem;
   min-width: 0;
   flex-shrink: 0;
+  padding-inline-end: var(--fs-toolbar-end-pad, 0px);
 }
 
 .profile-text {

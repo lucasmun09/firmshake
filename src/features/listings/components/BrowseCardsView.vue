@@ -131,18 +131,24 @@ async function onCardDoubleClick(listing: ListingSummary) {
   display: block;
   text-decoration: none;
   color: inherit;
-  border-radius: 10px;
+  border-radius: var(--fs-radius-md);
   overflow: hidden;
-  background: var(--ion-color-step-50, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--ion-color-step-150, rgba(255, 255, 255, 0.12));
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: var(--fs-color-surface);
+  border: 1px solid var(--ion-color-step-150, rgba(20, 24, 32, 0.1));
+  box-shadow: var(--fs-shadow-card);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease;
   cursor: pointer;
 }
 
 .browse-card:hover,
 .browse-card:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--fs-shadow-card-hover);
+}
+
+.browse-card:focus-visible {
+  outline: 2px solid var(--fs-focus-outline-color);
+  outline-offset: 2px;
 }
 
 .browse-card__media {
@@ -154,8 +160,8 @@ async function onCardDoubleClick(listing: ListingSummary) {
 
 .browse-card__bookmark {
   position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
+  top: var(--fs-space-xs);
+  right: var(--fs-space-xs);
   z-index: 2;
 }
 
@@ -177,7 +183,7 @@ async function onCardDoubleClick(listing: ListingSummary) {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0.4rem 0.5rem;
+  padding: var(--fs-space-xs) var(--fs-space-2);
   background: linear-gradient(
     to top,
     rgba(0, 0, 0, 0.82) 0%,
@@ -188,9 +194,9 @@ async function onCardDoubleClick(listing: ListingSummary) {
 
 .browse-card__title {
   margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: var(--fs-text-xs);
+  font-weight: var(--fs-weight-semibold);
+  line-height: var(--fs-leading-tight);
   color: #fff;
   white-space: nowrap;
   overflow: hidden;
@@ -200,11 +206,12 @@ async function onCardDoubleClick(listing: ListingSummary) {
 .browse-card__meta {
   margin: 0.1rem 0 0;
   font-size: 0.72rem;
-  line-height: 1.25;
+  line-height: var(--fs-leading-tight);
   color: rgba(255, 255, 255, 0.92);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
 }
 
 .browse-card__sep {

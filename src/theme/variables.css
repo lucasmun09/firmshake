@@ -1,13 +1,69 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
-
 /*
- * FirmShake spacing tokens — see .cursor/rules/firmshake-spacing.mdc
+ * FirmShake design tokens — spacing, type, color, radius, controls.
+ * Spacing naming: see .cursor/rules/firmshake-spacing.mdc
  */
+
 :root {
+  /* Brand + semantic color */
+  --fs-color-brand: #3880ff;
+  --fs-color-brand-shade: #3171e0;
+  --fs-color-brand-tint: #4c8dff;
+  --fs-color-danger: #eb445a;
+  --fs-color-success: #2dd36f;
+  --fs-color-warning: #ffc409;
+  --fs-color-medium: #92949c;
+  --fs-color-medium-shade: #808289;
+  --fs-color-dark: #222428;
+  --fs-color-light: #f4f5f8;
+  --fs-color-skeleton: #e8e8ed;
+  --fs-color-skeleton-shine: #f4f4f8;
+  --fs-color-surface: #ffffff;
+  --fs-color-overlay: rgba(20, 24, 32, 0.72);
+
+  /* Map Ionic primary to FirmShake blue */
+  --ion-color-primary: var(--fs-color-brand);
+  --ion-color-primary-rgb: 56, 128, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--fs-color-brand-shade);
+  --ion-color-primary-tint: var(--fs-color-brand-tint);
+
+  --ion-color-danger: var(--fs-color-danger);
+  --ion-color-success: var(--fs-color-success);
+  --ion-color-warning: var(--fs-color-warning);
+  --ion-color-medium: var(--fs-color-medium);
+
   --fs-focus-outline-color: var(--ion-color-primary, #3880ff);
   --fs-toolbar-contrast: var(--ion-color-primary-contrast, #fff);
 
+  /*
+   * Ionic dark.class.css only defines surface vars under .ion-palette-dark.
+   * Without explicit light defaults, --ion-background-color / --ion-text-color
+   * stay empty → transparent drawers, near-invisible welcome copy, etc.
+   */
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #111111;
+  --ion-text-color-rgb: 17, 17, 17;
+  --ion-toolbar-background: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-color-step-50: #f2f2f2;
+  --ion-color-step-100: #e6e6e6;
+  --ion-color-step-150: #d9d9d9;
+
+  /* Numeric spacing scale (components + auth kit) */
+  --fs-space-1: 0.25rem; /* 4 */
+  --fs-space-2: 0.5rem; /* 8 */
+  --fs-space-3: 0.75rem; /* 12 */
+  --fs-space-4: 1rem; /* 16 */
+  --fs-space-5: 1.25rem; /* 20 */
+  --fs-space-6: 1.5rem; /* 24 */
+  --fs-space-8: 2rem; /* 32 */
+  --fs-space-10: 2.5rem; /* 40 */
+  --fs-space-12: 3rem; /* 48 */
+
+  /* Named spacing aliases (layout / firmshake-spacing.mdc) */
   --fs-space-xs: 0.35rem;
   --fs-space-sm: 0.65rem;
   --fs-space-md: 1rem;
@@ -15,6 +71,8 @@ http://ionicframework.com/docs/theming/ */
   --fs-space-xl: 1.5rem;
   --fs-space-2xl: 2rem;
 
+  /* Content frame gutters: 16 mobile / ~18 desktop */
+  --fs-gutter: var(--fs-space-4);
   --fs-page-inset-inline: var(--fs-space-md);
   --fs-page-inset-block: var(--fs-space-md);
   --fs-section-gap: var(--fs-space-lg);
@@ -22,14 +80,92 @@ http://ionicframework.com/docs/theming/ */
   --fs-form-field-gap: var(--fs-space-md);
   --fs-sidebar-inset: var(--fs-space-md);
   --fs-toolbar-inset: var(--fs-space-sm);
+  --fs-content-max-width: 72rem;
+
+  /* Type scale */
+  --fs-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --fs-text-xs: 0.75rem;
+  --fs-text-sm: 0.85rem;
+  --fs-text-md: 0.95rem;
+  --fs-text-lg: 1.125rem;
+  --fs-text-xl: 1.35rem;
+  --fs-text-2xl: 1.6rem;
+  --fs-leading-tight: 1.25;
+  --fs-leading-normal: 1.45;
+  --fs-weight-medium: 500;
+  --fs-weight-semibold: 600;
+  --fs-weight-bold: 700;
+
+  /* Radius */
+  --fs-radius-sm: 6px;
+  --fs-radius-md: 10px;
+  --fs-radius-lg: 14px;
+  --fs-radius-pill: 999px;
+
+  /* Control sizes (auth + shared buttons) */
+  --fs-control-height: 3rem;
+  --fs-control-radius: var(--fs-radius-lg);
+  --fs-input-pad-y: 0.65rem;
+  --fs-input-pad-x: 0.15rem;
+
+  /* DEVO chrome: reserve end space so collapsed badge never covers Login/Create */
+  --fs-devo-badge-size: 2.25rem;
+  --fs-devo-badge-reserve: 0px;
+  --fs-toolbar-end-pad: var(--fs-devo-badge-reserve);
+
+  /* Listing media */
+  --fs-hero-min-height: 14rem;
+  --fs-hero-max-height: 20rem;
+
+  /* Elevation (offset + soft blur — craft floor) */
+  --fs-shadow-card: 0 4px 14px rgba(20, 24, 32, 0.12);
+  --fs-shadow-card-hover: 0 8px 22px rgba(20, 24, 32, 0.18);
+  --fs-shadow-toolbar: 0 2px 8px rgba(20, 24, 32, 0.1);
 }
 
 @media (min-width: 768px) {
   :root {
+    --fs-gutter: var(--fs-space-6);
     --fs-page-inset-inline: 1.15rem;
     --fs-page-inset-block: 1.15rem;
     --fs-sidebar-inset: 1.15rem;
     --fs-toolbar-inset: 0.75rem;
     --fs-card-gap: 0.85rem;
+    --fs-section-gap: var(--fs-space-8);
   }
+}
+
+/* When collapsed DEVO badge is visible, push toolbar end actions left. */
+.app-shell.devo-badge-active {
+  --fs-devo-badge-reserve: calc(var(--fs-devo-badge-size) + var(--fs-space-4));
+}
+
+/* Dark palette: keep surfaces readable without inventing a new brand. */
+html.ion-palette-dark {
+  --fs-color-dark: #f4f5f8;
+  --fs-color-light: #2a2d36;
+  --fs-color-medium: #a0a3ab;
+  --fs-color-medium-shade: #b4b7be;
+  --fs-color-skeleton: #2e313a;
+  --fs-color-skeleton-shine: #3a3e48;
+  --fs-color-surface: #1e2028;
+  --fs-shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --fs-shadow-card-hover: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --fs-shadow-toolbar: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  --ion-background-color: #121212;
+  --ion-background-color-rgb: 18, 18, 18;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  --ion-toolbar-background: #1f1f1f;
+  --ion-item-background: #1f1f1f;
+  --ion-card-background: #1c1c1e;
+  --ion-color-step-50: #1e1e1e;
+  --ion-color-step-100: #2a2a2a;
+  --ion-color-step-150: #363636;
+}
+
+body {
+  font-family: var(--fs-font-sans);
 }

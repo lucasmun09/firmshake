@@ -453,15 +453,6 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.empty-state {
-  padding: 2rem;
-  text-align: center;
-  color: var(--ion-color-medium);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
 
 .thread-preview {
   color: var(--ion-color-medium);

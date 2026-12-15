@@ -121,7 +121,7 @@ function onTabClick(event: Event, path: string) {
   if (isGuest.value && !isMobileWebViewport.value && isGuestProtectedTabPath(targetPath)) {
     event.preventDefault();
     event.stopImmediatePropagation();
-    void promptGuestSignIn(ionRouter, guestTabFeatureLabel(targetPath));
+    void promptGuestSignIn(ionRouter, guestTabFeatureLabel(targetPath), targetPath);
     return;
   }
 

@@ -37,6 +37,7 @@ export function guestTabFeatureLabel(path: string): string {
 export async function promptGuestSignIn(
   ionRouter: UseIonRouterResult,
   featureLabel = 'this feature',
+  redirectPath?: string,
 ): Promise<void> {
   const alert = await alertController.create({
     header: 'Sign in required',
@@ -46,7 +47,10 @@ export async function promptGuestSignIn(
       {
         text: 'Sign in',
         handler: () => {
-          ionRouter.navigate('/login', 'forward', 'push');
+          const query = redirectPath
+            ? `?redirect=${encodeURIComponent(redirectPath)}`
+            : '';
+          ionRouter.navigate(`/login${query}`, 'forward', 'push');
         },
       },
     ],

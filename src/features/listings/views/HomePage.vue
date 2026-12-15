@@ -296,7 +296,17 @@
           aria-busy="true"
           aria-live="polite"
         >
-          <ion-spinner name="circular" />
+          <BrowseCardsView
+            v-if="effectiveViewMode === 'cards'"
+            :listings="[]"
+            :trailing-skeleton-count="initialSkeletonCount"
+          />
+          <div v-else class="results-loading__rows">
+            <ListingRowSkeleton
+              v-for="n in initialSkeletonCount"
+              :key="`initial-skel-${n}`"
+            />
+          </div>
         </div>
 
         <div v-else-if="showNoListings" class="empty-state" data-testid="browse-empty-state">
@@ -1396,6 +1406,15 @@ const showResultsLoading = computed(
     initialLoadPending.value ||
     (loading.value && listings.value.length === 0),
 );
+
+/** Initial paint skeletons: ~2 rows of cards, or 6 list rows. */
+const initialSkeletonCount = computed(() => {
+  if (effectiveViewMode.value === 'cards') {
+    const cols = Math.max(2, gridColumnCount.value || 2);
+    return cols * 2;
+  }
+  return 6;
+});
 
 const feedPendingSkeletonCount = computed(() =>
   computeFeedPendingSkeletonCount({
@@ -2577,7 +2596,8 @@ function communityLabel(communityIds: string[]): string {
   width: 10.5rem;
   padding: var(--fs-sidebar-inset);
   border-right: 1px solid var(--ion-color-step-150);
-  background: var(--ion-background-color);
+  background: var(--ion-background-color, #ffffff);
+  color: var(--ion-text-color, #111111);
 }
 
 .sidebar-section + .sidebar-section {
@@ -2585,12 +2605,12 @@ function communityLabel(communityIds: string[]): string {
 }
 
 .sidebar-heading {
-  margin: 0 0 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 700;
+  margin: 0 0 var(--fs-space-2);
+  font-size: var(--fs-text-xs);
+  font-weight: var(--fs-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ion-color-medium);
+  color: var(--fs-color-medium-shade);
 }
 
 .sidebar-select {
@@ -2621,7 +2641,10 @@ function communityLabel(communityIds: string[]): string {
 }
 
 .apply-filters-btn {
-  margin-top: 1rem;
+  margin-top: var(--fs-space-4);
+  --border-radius: var(--fs-control-radius);
+  min-height: 2.75rem;
+  font-weight: var(--fs-weight-semibold);
 }
 
 .mobile-category-list {
@@ -2694,11 +2717,14 @@ function communityLabel(communityIds: string[]): string {
 }
 
 .results-loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-height: 12rem;
-  padding: 3rem 1rem;
+  padding: var(--fs-space-xs) 0 var(--fs-space-sm);
+}
+
+.results-loading__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fs-space-3);
 }
 
 .loading-more {
@@ -2790,6 +2816,15 @@ function communityLabel(communityIds: string[]): string {
 <style>
 body.browse-sidebar-open {
   overflow: hidden;
+}
+
+/*
+ * Drawer teleports to <body> (z≈10001). ion-app is a stacking context (z:0),
+ * so action-sheets inside it paint under the drawer. Flatten ion-app while the
+ * drawer is open so Ionic overlays can stack above the drawer.
+ */
+body.browse-sidebar-open ion-app {
+  z-index: auto !important;
 }
 
 .browse-sidebar-backdrop {

@@ -82,17 +82,13 @@ async function onUnsave(listingId: string, entry: SavedListingEntry) {
 </script>
 
 <style scoped>
-.empty-state {
-  text-align: center;
-  padding: var(--fs-space-xl) var(--fs-space-md);
-}
-
 .browse-cta {
-  margin-top: var(--fs-space-md);
+  margin-top: var(--fs-space-2);
 }
 
 .saved-at {
-  color: var(--ion-color-medium, #92949c);
-  font-size: 0.85rem;
+  color: var(--fs-color-medium-shade);
+  font-size: var(--fs-text-sm);
+  font-variant-numeric: tabular-nums;
 }
 </style>

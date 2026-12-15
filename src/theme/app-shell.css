@@ -1,0 +1,55 @@
+/*
+ * App shell: keeps ion-app filling the viewport when a sibling (e.g. DEVO banner)
+ * sits above it. Nested ion-app.ion-page uses CSS size containment; with
+ * flex:1 1 auto + height:auto that can collapse to 0 on some WebKit layouts.
+ */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.app-shell > ion-app {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  contain: none;
+}
+
+.app-shell > ion-app.ion-page {
+  inset: auto;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  contain: none;
+}
+
+.app-shell:has(> .devo-debug-banner) {
+  --ion-safe-area-top: 0px;
+}
+
+/* Strip occupies flow above ion-app; badge mode uses reserved toolbar end pad. */
+.app-shell.devo-banner-strip > .devo-debug-banner {
+  flex: 0 0 auto;
+}
+
+.app-shell.devo-badge-active {
+  /* Badge (36) + gap — keeps Login/Create fully clear of the fixed pill */
+  --fs-devo-badge-reserve: calc(var(--fs-devo-badge-size) + var(--fs-space-5));
+}
+
+/* Ionic end-slot actions also pick up the reserve when not using AppTopToolbar */
+.app-shell.devo-badge-active ion-toolbar [slot='end'] {
+  padding-inline-end: max(var(--fs-space-2), var(--fs-devo-badge-reserve));
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}

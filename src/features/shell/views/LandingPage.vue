@@ -94,7 +94,7 @@ function goToNext() {
 
 <style scoped>
 .landing-content {
-  --background: var(--ion-background-color, #000);
+  --background: var(--ion-background-color, #ffffff);
 }
 
 .landing-shell {
@@ -145,10 +145,11 @@ function goToNext() {
   min-height: 14rem;
   padding: 1.75rem 1.5rem;
   border-radius: 18px;
-  background: var(--ion-card-background, #1c1c1e);
-  border: 1px solid rgba(56, 128, 255, 0.35);
+  background: linear-gradient(160deg, #1a2332 0%, #243247 55%, #1e2a3c 100%);
+  border: 1px solid rgba(126, 182, 255, 0.28);
   box-shadow: 0 12px 40px rgba(56, 128, 255, 0.12);
   text-align: center;
+  color: #f4f7fb;
 }
 
 .carousel-card__icon {
@@ -169,13 +170,14 @@ function goToNext() {
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
+  color: #ffffff;
 }
 
 .carousel-card__body {
   margin: 0;
   font-size: 0.98rem;
   line-height: 1.55;
-  color: var(--ion-text-color);
+  color: rgba(244, 247, 251, 0.88);
 }
 
 .carousel-nav {

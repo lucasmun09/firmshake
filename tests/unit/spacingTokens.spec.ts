@@ -21,6 +21,30 @@ describe('spacing tokens', () => {
     expect(css).toContain('--fs-toolbar-inset');
   });
 
+  it('defines the full design-token vocabulary used by shared components', () => {
+    const css = readThemeFile('variables.css');
+
+    expect(css).toContain('--fs-space-2:');
+    expect(css).toContain('--fs-space-3:');
+    expect(css).toContain('--fs-gutter:');
+    expect(css).toContain('--fs-text-lg:');
+    expect(css).toContain('--fs-color-brand:');
+    expect(css).toContain('--fs-color-skeleton:');
+    expect(css).toContain('--fs-radius-md:');
+    expect(css).toContain('--fs-control-radius:');
+    expect(css).toContain('--fs-shadow-card:');
+    expect(css).toContain('--fs-devo-badge-size:');
+  });
+
+  it('defines light-mode Ionic surface colors so drawers are not transparent', () => {
+    const css = readThemeFile('variables.css');
+
+    expect(css).toContain('--ion-background-color: #ffffff');
+    expect(css).toContain('--ion-text-color: #111111');
+    expect(css).toContain('html.ion-palette-dark');
+    expect(css).toContain('--ion-background-color: #121212');
+  });
+
   it('applies page inset on AppContentFrame in layout.css', () => {
     const css = readThemeFile('layout.css');
 
@@ -30,5 +54,9 @@ describe('spacing tokens', () => {
     expect(css).toContain('.app-form-stack');
     expect(css).toContain('ion-toolbar.app-toolbar-content');
     expect(css).toContain('--color: var(--ion-text-color)');
+    expect(css).toContain('.empty-state');
+    expect(css).toContain('.end-of-list');
+    expect(css).toContain('ion-action-sheet');
+    expect(css).toContain('z-index: 11050');
   });
 });

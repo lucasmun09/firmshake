@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { toastController } from '@ionic/vue';
 
@@ -79,12 +79,49 @@ import {
 import { currentUser } from '@/features/auth/services/auth';
 import { auth } from '@/common/services/firebase';
 
+const STORAGE_KEY = 'firmshake:devo-banner-collapsed';
+
 const router = useRouter();
 const enabled = isDevoDebugUiEnabled();
 const collapsed = ref(false);
 const busy = ref(false);
 
 const visible = computed(() => enabled && !collapsed.value);
+
+function syncShellClass(): void {
+  const shell = document.querySelector('.app-shell');
+  if (!shell) return;
+  shell.classList.toggle('devo-banner-strip', enabled && !collapsed.value);
+  shell.classList.toggle('devo-badge-active', enabled && collapsed.value);
+}
+
+watch([() => enabled, collapsed], syncShellClass, { immediate: true });
+
+onMounted(() => {
+  try {
+    collapsed.value = localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    collapsed.value = false;
+  }
+  syncShellClass();
+});
+
+onUnmounted(() => {
+  const shell = document.querySelector('.app-shell');
+  shell?.classList.remove('devo-banner-strip', 'devo-badge-active');
+});
+
+watch(collapsed, (next) => {
+  try {
+    if (next) {
+      localStorage.setItem(STORAGE_KEY, '1');
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {
+    /* ignore */
+  }
+});
 
 async function showToast(message: string, color: 'success' | 'warning' | 'danger' | 'medium' = 'medium') {
   const toast = await toastController.create({
@@ -264,20 +301,24 @@ async function onDownloadLogs() {
 }
 
 .devo-debug-banner__peek {
+  /* Bottom-end — never covers toolbar Login/Create or header actions. */
   position: fixed;
-  top: calc(0.35rem + env(safe-area-inset-top, 0px));
-  right: 0.5rem;
+  top: auto;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  right: var(--fs-space-3);
   z-index: 10000;
   appearance: none;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--fs-radius-pill);
+  min-width: var(--fs-devo-badge-size);
+  min-height: var(--fs-devo-badge-size);
   padding: 0.35rem 0.65rem;
   background: #b45309;
   color: #fff7ed;
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--fs-shadow-toolbar);
   cursor: pointer;
 }
 </style>

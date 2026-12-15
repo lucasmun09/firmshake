@@ -257,6 +257,12 @@ function senderProfile(message: Message): ParticipantProfile {
 .chat-empty {
   color: var(--ion-color-medium);
   font-size: 0.9rem;
+  margin: var(--fs-space-2) 0;
+  line-height: var(--fs-leading-normal);
+}
+
+.chat-section--body .chat-empty {
+  padding-block-start: var(--fs-space-2);
 }
 
 .chat-error,

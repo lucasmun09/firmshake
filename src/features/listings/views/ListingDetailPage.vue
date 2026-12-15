@@ -80,7 +80,12 @@
               {{ listing.sellerName }}
             </router-link>
           </p>
-          <ion-chip color="tertiary" outline>{{ categoryName }}</ion-chip>
+          <div class="listing-meta-row">
+            <ion-chip color="primary" outline>{{ categoryName }}</ion-chip>
+            <ion-chip v-for="name in communityNames" :key="name" color="medium" outline>
+              {{ name }}
+            </ion-chip>
+          </div>
           <p class="description">{{ listing.description }}</p>
 
           <ListingRoughLocationMap
@@ -97,9 +102,6 @@
             </ion-button>
           </div>
 
-          <ion-chip v-for="name in communityNames" :key="name" color="primary" outline>
-            {{ name }}
-          </ion-chip>
 
           <div
             v-if="showMarkSoldAction || showDelistAction || showModeratorRemoveAction || showReportAction"
@@ -1493,11 +1495,19 @@ async function performRemoveListing() {
   z-index: 3;
   background: var(--ion-background-color);
   border-bottom: 1px solid var(--ion-color-step-150);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--fs-shadow-toolbar);
 }
 
 .details {
   padding: var(--fs-page-inset-block) var(--fs-page-inset-inline);
+}
+
+
+.listing-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fs-space-2);
+  margin: var(--fs-space-2) 0 var(--fs-space-3);
 }
 
 .details h1 {

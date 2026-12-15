@@ -62,6 +62,70 @@ ion-content.app-tab-content {
   gap: var(--fs-section-gap);
 }
 
+/* Shared empty / quiet-status block used across Browse, tabs, and detail. */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--fs-space-3);
+  padding: var(--fs-space-10) var(--fs-gutter);
+  color: var(--fs-color-medium-shade);
+  min-height: 10rem;
+}
+
+.empty-state > p,
+.empty-state > h2 {
+  margin: 0;
+  max-width: 22rem;
+}
+
+.empty-state > p:first-child,
+.empty-state > h2 {
+  font-size: var(--fs-text-lg);
+  font-weight: var(--fs-weight-semibold);
+  line-height: var(--fs-leading-tight);
+  color: var(--fs-color-dark);
+}
+
+.empty-state .hint,
+.empty-state ion-note {
+  font-size: var(--fs-text-sm);
+  line-height: var(--fs-leading-normal);
+  color: var(--fs-color-medium-shade);
+  max-width: 22rem;
+}
+
+.empty-state ion-button {
+  --border-radius: var(--fs-control-radius);
+  min-height: 2.75rem;
+  margin: var(--fs-space-2) 0 0;
+}
+
+.end-of-list {
+  display: flex;
+  justify-content: center;
+  padding: var(--fs-space-6) var(--fs-gutter);
+  text-align: center;
+  color: var(--fs-color-medium-shade);
+  font-size: var(--fs-text-sm);
+  line-height: var(--fs-leading-normal);
+}
+
+/*
+ * Mobile browse filter drawer teleports above ion-app (z≈10001). Ionic action
+ * sheets / popovers must stack above it or View/Distance/Sort taps hit the drawer.
+ */
+ion-action-sheet,
+ion-popover,
+ion-alert,
+ion-modal,
+ion-loading,
+ion-toast {
+  z-index: 11050 !important;
+}
+
 /* reCAPTCHA v3 injects a floating badge; disclosure lives on login/register pages. */
 .grecaptcha-badge {
   visibility: hidden !important;
