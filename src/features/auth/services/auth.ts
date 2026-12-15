@@ -15,7 +15,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { ref } from 'vue';
+import { ref, shallowRef } from 'vue';
 
 import type { UserProfile } from '@/types';
 import { debugLog, serializeError } from '@/common/debug/debugLog';
@@ -191,7 +191,11 @@ function logGoogleRedirectPhase(phase: string, data?: Record<string, unknown>): 
   });
 }
 
-export const currentUser = ref<User | null>(null);
+/**
+ * Shallow: Firebase User must not be deeply proxied. Deep refs break MFA
+ * helpers (`multiFactor(user)`) with auth/internal-error and blank Settings.
+ */
+export const currentUser = shallowRef<User | null>(null);
 export const authReady = ref(false);
 
 const AUTH_STATE_READY_MAX_MS = 15000;

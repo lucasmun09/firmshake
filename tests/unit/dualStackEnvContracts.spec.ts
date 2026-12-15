@@ -34,6 +34,16 @@ describe('dual-stack env file contracts', () => {
     expect(env).toMatch(/firmshake-prod/);
   });
 
+  it('root .env.example documents Cloud Secrets FIREBASE_* → VITE_* aliases', () => {
+    const env = read('.env.example');
+    expect(env).toMatch(/FIREBASE_API_KEY/);
+    expect(env).toMatch(/FIREBASE_MESSAGE_SENDER_ID/);
+    expect(env).toMatch(/FIREBASE_TOKEN/);
+    expect(env).toMatch(/FS_API_BASE_URL/);
+    expect(env).toMatch(/Cursor Cloud Agent Secrets/);
+    expect(env).toMatch(/applyFsEnvAliases/);
+  });
+
   it('CI soft-gates prod behind PROD_DEPLOY_ENABLED', () => {
     // Live `.github/workflows` cannot be pushed without GitHub `workflow` scope.
     // Canonical CI YAML ships under docs/ci-workflows/ (+ optional apply patch).

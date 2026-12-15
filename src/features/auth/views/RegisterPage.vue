@@ -310,17 +310,22 @@ async function handleGoogleRegister() {
 
 <style scoped>
 .error {
-  padding: 0.5rem 1rem;
+  padding: var(--fs-space-2) var(--fs-space-4);
+  font-size: var(--fs-text-sm);
 }
 
 .submit-btn {
-  margin-top: 1rem;
+  margin-top: var(--fs-space-5);
+  --border-radius: var(--fs-control-radius);
+  min-height: var(--fs-control-height);
+  font-weight: var(--fs-weight-semibold);
 }
 
 .divider {
   text-align: center;
-  color: var(--ion-color-medium);
-  margin: 1rem 0;
+  color: var(--fs-color-medium-shade);
+  margin: var(--fs-space-4) 0;
+  font-size: var(--fs-text-sm);
 }
 
 .auth-complete-state {

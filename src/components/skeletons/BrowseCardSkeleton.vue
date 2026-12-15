@@ -11,11 +11,12 @@
 <style scoped>
 .browse-card-skeleton {
   aspect-ratio: 1 / 1;
-  border-radius: 10px;
-  background: var(--ion-color-step-100, rgba(255, 255, 255, 0.08));
-  border: 1px solid var(--ion-color-step-150, rgba(255, 255, 255, 0.1));
+  border-radius: var(--fs-radius-md);
+  background: var(--fs-color-skeleton);
+  border: 1px solid var(--ion-color-step-150, rgba(20, 24, 32, 0.08));
   position: relative;
   overflow: hidden;
+  box-shadow: var(--fs-shadow-card);
 }
 
 .browse-card-skeleton__shimmer {

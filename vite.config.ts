@@ -4,6 +4,11 @@ import legacy from '@vitejs/plugin-legacy'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import { defineConfig } from 'vite'
+import { applyFsEnvAliases } from './scripts/applyFsEnvAliases.mjs'
+
+// Cursor Cloud Secrets refuse `VITE_*` names — copy `FIREBASE_*` (primary) and
+// optional `FS_*` → `VITE_*` early so `import.meta.env.VITE_*` resolves.
+applyFsEnvAliases()
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -27,6 +32,8 @@ export default defineConfig({
     },
   },
   server: {
+    // Prefer localhost over 127.0.0.1 — staging CORS allows localhost:5173 only.
+    host: 'localhost',
     proxy: {
       '/api': {
         target: 'http://localhost:5001',

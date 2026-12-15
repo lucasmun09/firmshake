@@ -38,35 +38,5 @@ window.setTimeout(removeBootShell, 1500);
 </script>
 
 <style>
-/*
- * ion-router-outlet is position:absolute; inset:0 inside ion-app.
- * Keep the DEVO banner as a flex sibling *above* ion-app so it reserves
- * height instead of covering AppTopToolbar / community tabs.
- */
-.app-shell {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-  overflow: hidden;
-}
-
-.app-shell > ion-app {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  width: 100%;
-  height: auto;
-}
-
-/* Expanded banner owns the top safe-area; avoid double padding on ion-header. */
-.app-shell:has(> .devo-debug-banner) {
-  --ion-safe-area-top: 0px;
-}
-
-#app {
-  width: 100%;
-  height: 100%;
-}
+/* Shell layout lives in theme/app-shell.css (imported from main.ts). */
 </style>

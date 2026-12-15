@@ -74,6 +74,21 @@ describe('isMfaEnrolled', () => {
       } as never),
     ).toBe(false);
   });
+
+  it('returns false instead of throwing when multiFactor fails', async () => {
+    const { multiFactor } = await import('firebase/auth');
+    vi.mocked(multiFactor).mockImplementationOnce(() => {
+      throw new Error('auth/internal-error');
+    });
+    const { isMfaEnrolled } = await import('@/features/auth/services/mfa');
+
+    expect(
+      isMfaEnrolled({
+        uid: 'u1',
+        __enrolledFactors: [],
+      } as never),
+    ).toBe(false);
+  });
 });
 
 describe('MFA sign-in resend', () => {

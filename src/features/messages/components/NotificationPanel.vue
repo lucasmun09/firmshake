@@ -229,7 +229,8 @@ function formatTimestamp(date: Date): string {
   right: 0.75rem;
   width: min(22rem, calc(100vw - 1.5rem));
   max-height: min(28rem, calc(100vh - 5rem));
-  background: var(--ion-background-color);
+  background: var(--ion-background-color, #ffffff);
+  color: var(--ion-text-color, #111111);
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
   display: flex;

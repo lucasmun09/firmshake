@@ -31,9 +31,12 @@ import '@ionic/vue/css/display.css';
 import '@ionic/vue/css/palettes/dark.class.css';
 /* @import '@ionic/vue/css/palettes/dark.system.css'; */
 
-/* Theme variables */
+/* Theme variables + shared kits */
 import './theme/variables.css';
 import './theme/layout.css';
+import './theme/app-shell.css';
+import './theme/auth-form.css';
+import './theme/loading.css';
 import './theme/google-maps.css';
 
 import { debugLog } from '@/common/debug/debugLog';

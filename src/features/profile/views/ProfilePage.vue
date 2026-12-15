@@ -140,44 +140,54 @@ function onThemePreferenceChange(event: CustomEvent) {
 
 <style scoped>
 .profile-card {
-  margin-bottom: 1rem;
+  margin-bottom: var(--fs-space-4);
   text-align: center;
 }
 
 .profile-card h2 {
   margin: 0;
+  font-size: var(--fs-text-xl);
+  font-weight: var(--fs-weight-bold);
+  line-height: var(--fs-leading-tight);
+  color: var(--fs-color-dark);
 }
 
 .profile-name-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
+  gap: var(--fs-space-2);
+  margin-top: var(--fs-space-1);
 }
 
 .admin-badge {
   flex-shrink: 0;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: var(--fs-weight-bold);
   letter-spacing: 0.04em;
   line-height: 1;
-  padding: 0.25rem 0.4rem;
-  border-radius: 4px;
-  background: var(--ion-color-primary);
+  padding: var(--fs-space-1) var(--fs-space-2);
+  border-radius: var(--fs-radius-sm);
+  background: var(--fs-color-brand);
   color: var(--ion-color-primary-contrast);
 }
 
 .profile-card p {
-  color: var(--ion-color-medium);
+  margin: var(--fs-space-1) 0 0;
+  color: var(--fs-color-medium-shade);
+  font-size: var(--fs-text-sm);
 }
 
 .logout-btn {
-  margin-top: 1.5rem;
+  margin-top: var(--fs-space-6);
+  --border-radius: var(--fs-control-radius);
+  min-height: var(--fs-control-height);
 }
 
 .shortcut-btn {
   margin-top: var(--fs-form-field-gap);
+  --border-radius: var(--fs-control-radius);
+  min-height: 2.75rem;
 }
 
 .appearance-section {
@@ -185,12 +195,12 @@ function onThemePreferenceChange(event: CustomEvent) {
 }
 
 .section-heading {
-  margin: 0 0 0.65rem;
-  font-size: 0.72rem;
-  font-weight: 700;
+  margin: 0 0 var(--fs-space-sm);
+  font-size: var(--fs-text-xs);
+  font-weight: var(--fs-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ion-color-medium);
+  color: var(--fs-color-medium-shade);
 }
 
 .theme-segment {
