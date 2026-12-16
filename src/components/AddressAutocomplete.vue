@@ -1,7 +1,7 @@
 <template>
   <div class="address-autocomplete">
-    <div class="address-field">
-      <label class="field-label">Meetup address</label>
+    <div class="address-field" :class="{ 'address-field--dense': dense }">
+      <label v-if="resolvedLabel" class="field-label">{{ resolvedLabel }}</label>
       <div
         ref="hostRef"
         class="autocomplete-host"
@@ -9,14 +9,17 @@
       />
     </div>
 
-    <p v-if="!mapsConfigured" class="hint warning">
-      Add <code>VITE_GOOGLE_MAPS_API_KEY</code> to enable address search.
+    <p v-if="!mapsConfigured" class="hint warning" :class="{ 'hint--dense': dense }">
+      <template v-if="dense">Address search unavailable right now.</template>
+      <template v-else>
+        Add <code>VITE_GOOGLE_MAPS_API_KEY</code> to enable address search.
+      </template>
     </p>
-    <p v-else-if="loadError" class="hint warning">{{ loadError }}</p>
-    <p v-else-if="modelValue" class="hint selected">
+    <p v-else-if="loadError" class="hint warning" :class="{ 'hint--dense': dense }">{{ loadError }}</p>
+    <p v-else-if="modelValue && !dense" class="hint selected">
       Selected: {{ modelValue.address }}
     </p>
-    <p v-else class="hint">Start typing an address and pick a suggestion.</p>
+    <p v-else-if="!modelValue && !dense" class="hint">Start typing an address and pick a suggestion.</p>
 
     <ion-button
       v-if="showCurrentLocation"
@@ -33,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { IonButton, toastController } from '@ionic/vue';
 
 import { getCurrentCoordinates } from '@/common/services/locationTracking';
@@ -51,13 +54,21 @@ const props = withDefaults(
     disabled?: boolean;
     placeholder?: string;
     showCurrentLocation?: boolean;
+    /** Field label above the input. Pass empty string to hide. */
+    label?: string;
+    /** Compact browse-sidebar layout: less padding, no idle helper copy. */
+    dense?: boolean;
   }>(),
   {
     disabled: false,
     placeholder: 'Search for an address',
     showCurrentLocation: true,
+    label: 'Meetup address',
+    dense: false,
   },
 );
+
+const resolvedLabel = computed(() => props.label.trim());
 
 const emit = defineEmits<{
   'update:modelValue': [location: MeetupLocation | null];
@@ -205,6 +216,10 @@ async function useCurrentLocation() {
   padding: 0 1rem;
 }
 
+.address-field--dense {
+  padding: 0;
+}
+
 .field-label {
   display: block;
   margin-bottom: 0.35rem;
@@ -225,6 +240,13 @@ async function useCurrentLocation() {
   margin: 0.5rem 1rem 0;
   font-size: 0.85rem;
   color: var(--ion-color-medium);
+}
+
+.hint--dense {
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
 }
 
 .hint.warning {
