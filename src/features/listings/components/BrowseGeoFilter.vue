@@ -1,17 +1,28 @@
 <template>
   <div class="browse-geo-filter">
-    <p v-if="isLocating" class="hint">Finding your location…</p>
-    <p v-else-if="geoError" class="hint">{{ geoError }}</p>
-    <p v-else-if="centerLabel" class="center-label">
-      Near {{ centerLabel }}
-    </p>
-    <p v-else class="hint">Set a location to search nearby listings.</p>
+    <div
+      class="geo-status"
+      :class="{
+        'geo-status--active': Boolean(centerLabel) && !geoError && !isLocating,
+        'geo-status--error': Boolean(geoError),
+        'geo-status--empty': !centerLabel && !geoError && !isLocating,
+      }"
+      role="status"
+    >
+      <p v-if="isLocating" class="geo-status__text">Finding your location…</p>
+      <template v-else-if="geoError">
+        <p class="geo-status__text">{{ geoError }}</p>
+        <p class="geo-status__recovery">Check location permission, then try again.</p>
+      </template>
+      <p v-else-if="centerLabel" class="geo-status__text">Near {{ centerLabel }}</p>
+      <p v-else class="geo-status__text">No location set — search nearby once you pick one.</p>
+    </div>
 
     <div class="radius-block">
       <ion-select
         :value="modelValue.radiusMiles"
         :interface="selectInterface"
-        class="radius-select"
+        class="radius-select filter-control"
         aria-label="Search radius in miles"
         @ionChange="onRadiusChange"
       >
@@ -30,6 +41,7 @@
         expand="block"
         fill="outline"
         size="small"
+        class="location-btn"
         :disabled="isLocating"
         @click="useMyLocation"
       >
@@ -40,8 +52,10 @@
     <div class="address-block">
       <AddressAutocomplete
         :model-value="addressLocation"
-        placeholder="Or search an address"
+        label="Address"
+        placeholder="Search an address"
         :show-current-location="false"
+        dense
         @update:model-value="onAddressSelected"
       />
     </div>
@@ -50,16 +64,14 @@
       Distance search uses cached listings when the API is unavailable; results may be incomplete.
     </ion-note>
 
-    <ion-button
+    <button
       v-if="hasActiveCenter"
-      expand="block"
-      fill="clear"
-      size="small"
-      class="clear-btn"
+      type="button"
+      class="clear-distance"
       @click="clearFilter"
     >
-      Clear distance filter
-    </ion-button>
+      Clear distance
+    </button>
   </div>
 </template>
 
@@ -317,61 +329,113 @@ function clearFilter() {
   gap: var(--fs-space-xs);
 }
 
-.center-label {
-  margin: 0 0 0.5rem;
-  font-size: 0.82rem;
+.geo-status {
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  border: 1px solid var(--ion-color-step-150);
+  background: var(--ion-color-step-50, rgba(0, 0, 0, 0.03));
+}
+
+.geo-status--active {
+  border-color: rgba(var(--ion-color-success-rgb, 45, 211, 111), 0.35);
+  background: rgba(var(--ion-color-success-rgb, 45, 211, 111), 0.1);
+}
+
+.geo-status--error {
+  border-color: rgba(var(--ion-color-danger-rgb, 235, 68, 90), 0.4);
+  background: rgba(var(--ion-color-danger-rgb, 235, 68, 90), 0.08);
+}
+
+.geo-status--empty {
+  border-style: dashed;
+}
+
+.geo-status__text,
+.geo-status__recovery {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ion-text-color);
+}
+
+.geo-status--active .geo-status__text {
   color: var(--ion-color-success-shade);
-  line-height: 1.35;
+  font-weight: 600;
 }
 
-.hint {
-  margin: 0 0 0.5rem;
-  font-size: 0.8rem;
-  color: var(--ion-color-medium);
-  line-height: 1.35;
+.geo-status--error .geo-status__text {
+  color: var(--ion-color-danger-shade);
+  font-weight: 600;
 }
 
-.radius-block {
-  margin-top: 0.25rem;
+.geo-status--empty .geo-status__text {
+  color: var(--ion-color-medium-shade, var(--ion-color-medium));
+}
+
+.geo-status__recovery {
+  margin-top: 0.2rem;
+  color: var(--ion-color-medium-shade, var(--ion-color-medium));
 }
 
 .radius-select {
   width: 100%;
   max-width: 100%;
-  --padding-start: 0;
-  --padding-end: 0;
+  min-height: 2.35rem;
+  padding-inline: 0.45rem;
+  border: 1px solid var(--ion-color-step-150);
+  border-radius: 10px;
+  background: var(--ion-background-color);
+  --padding-start: 0.15rem;
+  --padding-end: 0.15rem;
   font-size: 0.88rem;
 }
 
 .location-actions {
-  margin: var(--fs-space-xs) 0;
+  margin: 0;
 }
 
-.address-block :deep(.address-field) {
-  padding: 0;
+.location-btn {
+  margin: 0;
+  --border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
-.address-block :deep(.hint) {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.address-block :deep(.location-btn) {
-  margin-left: 0;
-  margin-right: 0;
+.address-block :deep(.field-label) {
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
 }
 
 .api-hint {
   display: block;
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
   line-height: 1.35;
   color: var(--ion-color-medium);
 }
 
-.clear-btn {
-  margin-top: 0.25rem;
-  --padding-start: 0;
-  --padding-end: 0;
+.clear-distance {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.2rem 0;
+  border: none;
+  background: transparent;
+  color: var(--ion-color-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.clear-distance:focus-visible {
+  outline: 2px solid var(--fs-focus-outline-color);
+  outline-offset: 2px;
 }
 </style>

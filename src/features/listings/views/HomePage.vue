@@ -34,11 +34,17 @@
               v-if="isMobileSidebar"
               type="button"
               class="mobile-filter-toggle"
+              :class="{ 'mobile-filter-toggle--active': hasAppliedRestrictiveFilters }"
               :aria-label="sidebarOpen ? 'Close browse filters' : 'Open browse filters'"
               :aria-expanded="sidebarOpen"
               @click="toggleSidebar"
             >
               <ion-icon :icon="menuOutline" aria-hidden="true" />
+              <span
+                v-if="hasAppliedRestrictiveFilters"
+                class="mobile-filter-toggle__dot"
+                aria-hidden="true"
+              />
             </button>
             <ion-searchbar
               v-model="draftSearchQuery"
@@ -80,72 +86,29 @@
                 v-model:stack="filterPanelStack"
               >
                 <template #root="{ push }">
-                  <div class="sidebar-section">
-                    <h2 class="sidebar-heading">View</h2>
-                    <BrowseViewSelector v-model="viewMode" :show-map="bffBrowseEnabled" />
-                  </div>
-
-                  <div class="sidebar-section">
-                    <h2 class="sidebar-heading">Distance</h2>
-                    <BrowseGeoFilter
-                      v-model="draftGeoFilter"
-                      @apply="onGeoFilterApply"
-                    />
-                  </div>
-
-                  <div class="sidebar-section">
-                    <h2 class="sidebar-heading">Category</h2>
-                    <MobileFilterNavRow
-                      :value="draftCategoryLabel"
-                      aria-label="Choose category"
-                      @click="push('category')"
-                    />
-                  </div>
-
-                  <div class="sidebar-section">
-                    <h2 class="sidebar-heading">Price</h2>
-                    <div class="price-filter-row">
-                      <ion-input
-                        v-model="draftPriceMin"
-                        type="number"
-                        inputmode="decimal"
-                        placeholder="Min"
-                        aria-label="Minimum price"
+                  <BrowseFilterForm
+                    v-model:view-mode="viewMode"
+                    v-model:geo-filter="draftGeoFilter"
+                    v-model:price-min="draftPriceMin"
+                    v-model:price-max="draftPriceMax"
+                    v-model:sort="draftSort"
+                    :show-map="bffBrowseEnabled"
+                    :pending="hasPendingFilterChanges"
+                    :show-clear="hasAppliedRestrictiveFilters"
+                    :applying="filterApplying"
+                    mobile
+                    @geo-apply="onGeoFilterApply"
+                    @apply="applyFiltersAndClose"
+                    @clear="clearBrowseFilters"
+                  >
+                    <template #category>
+                      <MobileFilterNavRow
+                        :value="draftCategoryLabel"
+                        aria-label="Choose category"
+                        @click="push('category')"
                       />
-                      <span class="price-filter-sep">–</span>
-                      <ion-input
-                        v-model="draftPriceMax"
-                        type="number"
-                        inputmode="decimal"
-                        placeholder="Max"
-                        aria-label="Maximum price"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="sidebar-section">
-                    <h2 class="sidebar-heading">Sort</h2>
-                    <ion-select
-                      v-model="draftSort"
-                      :interface="selectInterface"
-                      class="sidebar-select"
-                      aria-label="Sort listings"
-                    >
-                      <ion-select-option value="newest">Newest</ion-select-option>
-                      <ion-select-option value="price_asc">Price: low to high</ion-select-option>
-                      <ion-select-option value="price_desc">Price: high to low</ion-select-option>
-                      <ion-select-option
-                        v-if="draftGeoFilter.lat != null"
-                        value="distance"
-                      >
-                        Distance
-                      </ion-select-option>
-                    </ion-select>
-                  </div>
-
-                  <ion-button expand="block" class="apply-filters-btn" @click="applyFiltersAndClose">
-                    Apply filters
-                  </ion-button>
+                    </template>
+                  </BrowseFilterForm>
                 </template>
 
                 <template #panel-category="{ pop, popAll }">
@@ -174,27 +137,27 @@
                 </template>
               </MobileFilterDrawer>
 
-              <template v-else>
-                <div class="sidebar-section">
-                  <h2 class="sidebar-heading">View</h2>
-                  <BrowseViewSelector v-model="viewMode" :show-map="bffBrowseEnabled" />
-                </div>
-
-                <div class="sidebar-section">
-                  <h2 class="sidebar-heading">Distance</h2>
-                  <BrowseGeoFilter
-                    v-model="draftGeoFilter"
-                    @apply="onGeoFilterApply"
-                  />
-                </div>
-
-                <div class="sidebar-section">
-                  <h2 class="sidebar-heading">Category</h2>
+              <BrowseFilterForm
+                v-else
+                v-model:view-mode="viewMode"
+                v-model:geo-filter="draftGeoFilter"
+                v-model:price-min="draftPriceMin"
+                v-model:price-max="draftPriceMax"
+                v-model:sort="draftSort"
+                :show-map="bffBrowseEnabled"
+                :pending="hasPendingFilterChanges"
+                :show-clear="hasAppliedRestrictiveFilters"
+                :applying="filterApplying"
+                @geo-apply="onGeoFilterApply"
+                @apply="applyFilters"
+                @clear="clearBrowseFilters"
+              >
+                <template #category>
                   <ion-select
                     v-model="draftCategory"
                     :interface="selectInterface"
                     placeholder="All categories"
-                    class="sidebar-select category-select"
+                    class="sidebar-select category-select filter-control"
                   >
                     <ion-select-option value="">All categories</ion-select-option>
                     <ion-select-option
@@ -205,58 +168,8 @@
                       {{ category.name }}
                     </ion-select-option>
                   </ion-select>
-                </div>
-
-                <div class="sidebar-section">
-                  <h2 class="sidebar-heading">Price</h2>
-                  <div class="price-filter-row">
-                    <ion-input
-                      v-model="draftPriceMin"
-                      type="number"
-                      inputmode="decimal"
-                      placeholder="Min"
-                      aria-label="Minimum price"
-                    />
-                    <span class="price-filter-sep">–</span>
-                    <ion-input
-                      v-model="draftPriceMax"
-                      type="number"
-                      inputmode="decimal"
-                      placeholder="Max"
-                      aria-label="Maximum price"
-                    />
-                  </div>
-                </div>
-
-                <div class="sidebar-section">
-                  <h2 class="sidebar-heading">Sort</h2>
-                  <ion-select
-                    v-model="draftSort"
-                    :interface="selectInterface"
-                    class="sidebar-select"
-                    aria-label="Sort listings"
-                  >
-                    <ion-select-option value="newest">Newest</ion-select-option>
-                    <ion-select-option value="price_asc">Price: low to high</ion-select-option>
-                    <ion-select-option value="price_desc">Price: high to low</ion-select-option>
-                    <ion-select-option
-                      v-if="draftGeoFilter.lat != null"
-                      value="distance"
-                    >
-                      Distance
-                    </ion-select-option>
-                  </ion-select>
-                </div>
-
-                <ion-button
-                  expand="block"
-                  class="apply-filters-btn"
-                  :disabled="!hasPendingFilterChanges && !loading"
-                  @click="applyFilters"
-                >
-                  Apply filters
-                </ion-button>
-              </template>
+                </template>
+              </BrowseFilterForm>
             </aside>
           </Teleport>
 
@@ -392,7 +305,6 @@ import {
   IonButton,
   IonContent,
   IonIcon,
-  IonInput,
   IonItem,
   IonLabel,
   IonList,
@@ -466,10 +378,9 @@ import {
   type ListingSearchResult,
 } from '@/features/listings/services/listingSearch';
 import BrowseCardsView from '@/features/listings/components/BrowseCardsView.vue';
-import BrowseGeoFilter from '@/features/listings/components/BrowseGeoFilter.vue';
+import BrowseFilterForm from '@/features/listings/components/BrowseFilterForm.vue';
 import BrowseMapView from '@/features/listings/components/BrowseMapView.vue';
 import BrowseRecentCarousel from '@/features/listings/components/BrowseRecentCarousel.vue';
-import BrowseViewSelector from '@/features/listings/components/BrowseViewSelector.vue';
 import {
   normalizeBrowseViewMode,
   type BrowseViewMode,
@@ -492,7 +403,11 @@ import {
 } from '@/features/listings/services/geoFilterStorage';
 import { scheduleBrowseListingImagePrefetch } from '@/features/listings/utils/browseListingImagePrefetch';
 import { applyBrowseFilters as applyBrowseListingFilters } from '@/features/listings/utils/browseFilters';
-import { resolveBrowseEmptyState } from '@/features/listings/utils/browseEmptyState';
+import {
+  browseHasRestrictiveFilters,
+  resolveBrowseEmptyState,
+} from '@/features/listings/utils/browseEmptyState';
+import { parseBrowsePriceDraft } from '@/features/listings/utils/browsePriceRange';
 import {
   appendUniqueBrowseListings,
   filterLoadedBrowseListings,
@@ -820,13 +735,19 @@ const hasPendingFilterChanges = computed(
     draftGeoFilter.value.label !== appliedGeoFilter.value.label,
 );
 
+const hasAppliedRestrictiveFilters = computed(() =>
+  browseHasRestrictiveFilters({
+    communityName: selectedCommunityName.value,
+    searchQuery: appliedSearchQuery.value,
+    categoryId: appliedCategory.value,
+    priceMin: appliedPriceMin.value,
+    priceMax: appliedPriceMax.value,
+    geoActive: isAppliedGeoActive.value,
+  }),
+);
+
 function parseOptionalPrice(value: string): number | null {
-  const trimmed = value.trim();
-  if (!trimmed) {
-    return null;
-  }
-  const parsed = Number(trimmed);
-  return Number.isFinite(parsed) ? parsed : null;
+  return parseBrowsePriceDraft(value);
 }
 
 function syncDraftFromApplied() {
@@ -2593,58 +2514,28 @@ function communityLabel(communityIds: string[]): string {
 
 .browse-sidebar {
   flex-shrink: 0;
-  width: 10.5rem;
+  display: flex;
+  flex-direction: column;
+  width: 15rem;
   padding: var(--fs-sidebar-inset);
   border-right: 1px solid var(--ion-color-step-150);
+  /* Teleport-to-body on mobile can leave ion vars unset — keep an opaque fallback. */
   background: var(--ion-background-color, #ffffff);
-  color: var(--ion-text-color, #111111);
+  background-color: var(--ion-background-color, #ffffff);
 }
 
-.sidebar-section + .sidebar-section {
-  margin-top: var(--fs-section-gap);
-}
-
-.sidebar-heading {
-  margin: 0 0 var(--fs-space-2);
-  font-size: var(--fs-text-xs);
-  font-weight: var(--fs-weight-bold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fs-color-medium-shade);
-}
-
-.sidebar-select {
+.browse-sidebar :deep(.category-select),
+.browse-sidebar :deep(.sidebar-select.filter-control) {
   width: 100%;
   max-width: 100%;
-  --padding-start: 0;
-  --padding-end: 0;
+  min-height: 2.35rem;
+  padding-inline: 0.45rem;
+  border: 1px solid var(--ion-color-step-150);
+  border-radius: 10px;
+  background: var(--ion-background-color);
+  --padding-start: 0.15rem;
+  --padding-end: 0.15rem;
   font-size: 0.92rem;
-}
-
-.price-filter-row {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.price-filter-row ion-input {
-  flex: 1;
-  min-width: 0;
-  --padding-start: 0.35rem;
-  --padding-end: 0.35rem;
-  font-size: 0.88rem;
-}
-
-.price-filter-sep {
-  color: var(--ion-color-medium);
-  font-size: 0.85rem;
-}
-
-.apply-filters-btn {
-  margin-top: var(--fs-space-4);
-  --border-radius: var(--fs-control-radius);
-  min-height: 2.75rem;
-  font-weight: var(--fs-weight-semibold);
 }
 
 .mobile-category-list {
@@ -2760,6 +2651,7 @@ function communityLabel(communityIds: string[]): string {
 }
 
 .mobile-filter-toggle {
+  position: relative;
   display: none;
   align-items: center;
   justify-content: center;
@@ -2767,11 +2659,28 @@ function communityLabel(communityIds: string[]): string {
   margin: 0;
   padding: 0.45rem;
   border: none;
+  border-radius: 10px;
   background: transparent;
   color: var(--ion-text-color);
   font-size: 1.45rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.mobile-filter-toggle--active {
+  background: rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.12);
+  color: var(--ion-color-primary-shade, var(--ion-color-primary));
+}
+
+.mobile-filter-toggle__dot {
+  position: absolute;
+  top: 0.28rem;
+  right: 0.28rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ion-color-primary);
+  box-shadow: 0 0 0 2px var(--ion-background-color);
 }
 
 .mobile-filter-toggle:focus-visible {
@@ -2798,6 +2707,8 @@ function communityLabel(communityIds: string[]): string {
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    background: var(--ion-background-color, #ffffff);
+    background-color: var(--ion-background-color, #ffffff);
   }
 
   .browse-sidebar--open {
@@ -2806,9 +2717,18 @@ function communityLabel(communityIds: string[]): string {
   }
 }
 
+html.ion-palette-dark .browse-sidebar {
+  background: var(--ion-background-color, #121212);
+  background-color: var(--ion-background-color, #121212);
+}
+
 @media (min-width: 768px) {
   .browse-sidebar {
-    width: 12.5rem;
+    width: 15.5rem;
+    max-height: calc(100vh - 8rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 </style>
