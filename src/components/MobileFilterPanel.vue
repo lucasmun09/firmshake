@@ -30,9 +30,9 @@ const emit = defineEmits<{
 .mobile-filter-panel__header {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.5rem;
+  gap: var(--fs-space-xs);
+  margin: 0 0 var(--fs-space-sm);
+  padding-bottom: var(--fs-space-xs);
   border-bottom: 1px solid var(--ion-color-step-150);
 }
 
@@ -41,7 +41,7 @@ const emit = defineEmits<{
   align-items: center;
   gap: 0.15rem;
   margin: 0;
-  padding: 0.35rem 0.45rem 0.35rem 0;
+  padding: var(--fs-space-xs) var(--fs-space-xs) var(--fs-space-xs) 0;
   border: none;
   background: transparent;
   color: var(--ion-color-primary, #3880ff);
@@ -64,7 +64,8 @@ const emit = defineEmits<{
 
 .mobile-filter-panel__body {
   min-height: 0;
-  padding-inline: var(--fs-sidebar-inset);
+  /* Inline inset comes from .browse-sidebar — avoid double-padding with --fs-sidebar-inset */
+  padding-inline: 0;
   padding-bottom: var(--fs-space-md);
 }
 </style>

@@ -31,7 +31,7 @@ const emit = defineEmits<{
   justify-content: space-between;
   width: 100%;
   margin: 0;
-  padding: 0.55rem 0;
+  padding: var(--fs-space-sm) 0;
   border: none;
   border-bottom: 1px solid var(--ion-color-step-150);
   background: transparent;

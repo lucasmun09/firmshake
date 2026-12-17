@@ -3,9 +3,14 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const themeDir = resolve(__dirname, '../../src/theme');
+const srcDir = resolve(__dirname, '../../src');
 
 function readThemeFile(name: string): string {
   return readFileSync(resolve(themeDir, name), 'utf8');
+}
+
+function readSrcFile(relativePath: string): string {
+  return readFileSync(resolve(srcDir, relativePath), 'utf8');
 }
 
 describe('spacing tokens', () => {
@@ -58,5 +63,28 @@ describe('spacing tokens', () => {
     expect(css).toContain('.end-of-list');
     expect(css).toContain('ion-action-sheet');
     expect(css).toContain('z-index: 11050');
+  });
+
+  it('Browse layout owns horizontal rhythm with flush-x + token insets', () => {
+    const home = readSrcFile('features/listings/views/HomePage.vue');
+
+    expect(home).toContain('app-content-frame--flush-x');
+    expect(home).toMatch(
+      /\.browse-sidebar\s*\{[\s\S]*padding-inline:\s*var\(--fs-page-inset-inline\)\s+var\(--fs-sidebar-inset\)/,
+    );
+    expect(home).toMatch(/\.browse-main\s*\{[\s\S]*padding-inline:\s*var\(--fs-page-inset-inline\)/);
+    expect(home).toMatch(
+      /@media\s*\(max-width:\s*767\.98px\)[\s\S]*\.browse-sidebar\s*\{[\s\S]*padding:\s*var\(--fs-sidebar-inset\)/,
+    );
+    expect(home).toContain('margin-inline: calc(-1 * var(--fs-sidebar-inset))');
+  });
+
+  it('MobileFilterPanel does not double sidebar inset', () => {
+    const panel = readSrcFile('components/MobileFilterPanel.vue');
+
+    expect(panel).toMatch(
+      /\.mobile-filter-panel__body\s*\{[\s\S]*padding-inline:\s*0/,
+    );
+    expect(panel).toContain('padding-bottom: var(--fs-space-md)');
   });
 });
