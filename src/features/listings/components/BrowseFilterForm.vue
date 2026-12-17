@@ -306,7 +306,7 @@ function onSortChange(event: CustomEvent) {
 .price-filter-row {
   display: flex;
   align-items: flex-end;
-  gap: 0.35rem;
+  gap: var(--fs-space-xs);
 }
 
 .price-field {
@@ -328,12 +328,12 @@ function onSortChange(event: CustomEvent) {
 .price-field__input {
   min-width: 0;
   min-height: 2.35rem;
-  padding-inline: 0.35rem;
+  padding-inline: var(--fs-space-xs);
   border: 1px solid var(--ion-color-step-150);
   border-radius: 10px;
   background: var(--ion-background-color);
-  --padding-start: 0.35rem;
-  --padding-end: 0.35rem;
+  --padding-start: var(--fs-space-xs);
+  --padding-end: var(--fs-space-xs);
   font-size: 0.88rem;
 }
 

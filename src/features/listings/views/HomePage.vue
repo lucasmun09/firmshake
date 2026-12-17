@@ -71,7 +71,8 @@
     </Teleport>
 
     <ion-content ref="contentRef" class="app-tab-content" @ionScroll="handleScroll">
-      <AppContentFrame>
+      <!-- flush-x: browse owns horizontal rhythm (sidebar + main insets) to avoid double page padding -->
+      <AppContentFrame class="app-content-frame--flush-x">
         <div class="browse-layout">
           <Teleport to="body" :disabled="!isMobileSidebar">
             <aside
@@ -2517,7 +2518,9 @@ function communityLabel(communityIds: string[]): string {
   display: flex;
   flex-direction: column;
   width: 15rem;
-  padding: var(--fs-sidebar-inset);
+  /* Left matches page gutter; right matches main start so border sits in a balanced column gap */
+  padding-block: var(--fs-sidebar-inset);
+  padding-inline: var(--fs-page-inset-inline) var(--fs-sidebar-inset);
   border-right: 1px solid var(--ion-color-step-150);
   /* Teleport-to-body on mobile can leave ion vars unset — keep an opaque fallback. */
   background: var(--ion-background-color, #ffffff);
@@ -2539,14 +2542,16 @@ function communityLabel(communityIds: string[]): string {
 }
 
 .mobile-category-list {
-  margin: 0 -0.65rem;
+  /* Bleed to sidebar inset edges so rows use full drawer width */
+  margin-inline: calc(-1 * var(--fs-sidebar-inset));
+  margin-block: 0;
   padding: 0;
   background: transparent;
 }
 
 .mobile-category-list ion-item {
-  --padding-start: 0.65rem;
-  --inner-padding-end: 0.65rem;
+  --padding-start: var(--fs-sidebar-inset);
+  --inner-padding-end: var(--fs-sidebar-inset);
   font-size: 0.92rem;
 }
 
@@ -2558,6 +2563,8 @@ function communityLabel(communityIds: string[]): string {
 .browse-main {
   flex: 1;
   min-width: 0;
+  /* Symmetric with sidebar end + page right gutter (frame is flush-x) */
+  padding-inline: var(--fs-page-inset-inline);
 }
 
 .community-row {
@@ -2707,6 +2714,8 @@ function communityLabel(communityIds: string[]): string {
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    /* Overlay drawer: uniform sidebar inset (not desktop page/sidebar split) */
+    padding: var(--fs-sidebar-inset);
     background: var(--ion-background-color, #ffffff);
     background-color: var(--ion-background-color, #ffffff);
   }
